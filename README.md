@@ -6,7 +6,11 @@ d'Odoo : devis confirmé → facture brouillon auto-créée → validation
 manuelle de la facture → déclenchement de la fabrication ET de la
 livraison seulement à la comptabilisation.
 
-## Description
+## Aperçu
+
+_Captures d'écran à venir._
+
+## Ce que fait le module
 
 `sale.order._action_confirm()` est surchargé pour ne lancer aucun
 approvisionnement à la confirmation, et créer automatiquement une
@@ -22,16 +26,22 @@ opérations, opérations de consommation), avec un wizard généralisé
 (`change.bom.batch`) qui semble recouvrir les trois autres, plus
 ciblés.
 
-## Prérequis techniques
+## Impact sur l'instance
+
+Ce module change fondamentalement le déclenchement de la fabrication
+et de la livraison sur toute commande de vente : plus rien ne se lance
+à la confirmation du devis, tout attend la comptabilisation de la
+facture. Inadapté tel quel à une instance où le flux « facturation
+avant travaux » n'est pas voulu.
+
+## Plateforme et prérequis d'installation
 
 - Odoo 19.0, dépend de [`octavize_crm_boat`](https://github.com/guzlz/octavize_crm_boat)
-  (étend son propre `sale.order`), `sale_mrp`, `sale_stock`.
+  (repo séparé — ce module étend son propre `sale.order`), `sale_mrp`,
+  `sale_stock`.
 - **Le délai de fabrication de 5 semaines minimum est codé en dur** à
   trois endroits distincts (`account_move.py`, `mrp_production.py`,
   `sale_order.py`), non configurable depuis l'UI.
-- Le workflow suppose un flux « devis → facture avant travaux » —
-  inadapté tel quel à un flux classique où la facturation suit la
-  livraison.
 
 ## Limites connues
 
