@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="change_bom_batch_view_form" model="ir.ui.view">
+        <field name="name">change.bom.batch.form</field>
+        <field name="model">change.bom.batch</field>
+        <field name="arch" type="xml">
+            <form string="Modifier les BOM en lot">
+                <group>
+                    <field name="bom_ids" invisible="1"/>
+                    <field name="product_ids" invisible="1"/>
+                    <field name="operation_ids" invisible="1"/>
+                    <field name="product_tmpl_id" readonly="1"/>
+                    <field name="change_type" widget="radio"/>
+                    <field name="apply_mode" widget="radio"/>
+                    <field name="source_product_id"
+                           invisible="change_type == 'operation'"
+                           required="change_type in ('component', 'delete_component', 'consumed_operation')"
+                           domain="[('id', 'in', product_ids)]"/>
+                    <field name="source_operation_id"
+                           invisible="change_type != 'operation'"
+                           required="change_type == 'operation'"
+                           domain="[('id', 'in', operation_ids)]"/>
+                </group>
+                <field name="component_line_ids" invisible="change_type != 'component' and change_type != 'delete_component'">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="bom_id" column_invisible="1" force_save="1"/>
+                        <field name="bom_line_id" column_invisible="1" force_save="1"/>
+                        <field name="bom_display_name" readonly="1" column_invisible="parent.apply_mode == 'batch'"/>
+                        <field name="current_product_id"/>
+                        <field name="current_qty"/>
+                        <field name="new_product_id" column_invisible="parent.change_type == 'delete_component'"/>
+                        <field name="new_qty" column_invisible="parent.change_type == 'delete_component'"/>
+                    </list>
+                </field>
+                <field name="operation_line_ids" invisible="change_type != 'operation'">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="bom_id" column_invisible="1" force_save="1"/>
+                        <field name="operation_id" column_invisible="1" force_save="1"/>
+                        <field name="bom_display_name" readonly="1" column_invisible="parent.apply_mode == 'batch'"/>
+                        <field name="name"/>
+                        <field name="workcenter_id"/>
+                        <field name="time_cycle"/>
+                    </list>
+                </field>
+                <field name="consumed_operation_line_ids" invisible="change_type != 'consumed_operation'">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="bom_id" column_invisible="1" force_save="1"/>
+                        <field name="bom_line_id" column_invisible="1" force_save="1"/>
+                        <field name="bom_display_name" readonly="1" column_invisible="parent.apply_mode == 'batch'"/>
+                        <field name="current_product_id"/>
+                        <field name="current_qty"/>
+                        <field name="current_operation_id" force_save="1"/>
+                        <field name="available_operation_ids" column_invisible="1" force_save="1"/>
+                        <field name="new_operation_id" domain="[('id', 'in', available_operation_ids)]"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_apply" string="Appliquer" type="object" class="btn-primary"/>
+                    <button string="Annuler" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_change_bom_item" model="ir.actions.act_window">
+        <field name="name">Modifier les BOM en lot</field>
+        <field name="res_model">change.bom.batch</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="mrp.model_mrp_bom"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="action_change_bom_operation" model="ir.actions.act_window">
+        <field name="binding_model_id" eval="False"/>
+        <field name="binding_view_types"></field>
+    </record>
+
+    <record id="action_change_bom_consumed_operation" model="ir.actions.act_window">
+        <field name="binding_model_id" eval="False"/>
+        <field name="binding_view_types"></field>
+    </record>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="change_bom_consumed_operation_view_form" model="ir.ui.view">
+        <field name="name">change.bom.consumed.operation.form</field>
+        <field name="model">change.bom.consumed.operation</field>
+        <field name="arch" type="xml">
+            <form string="Change BOM Consumed Operation">
+                <group>
+                    <field name="bom_ids" invisible="1"/>
+                    <field name="product_tmpl_id" readonly="1"/>
+                    <field name="product_ids" invisible="1"/>
+                    <field name="source_product_id" domain="[('id', 'in', product_ids)]"/>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom" create="0" delete="0">
+                        <field name="bom_id" readonly="1"/>
+                        <field name="bom_line_id" column_invisible="1"/>
+                        <field name="current_product_id"/>
+                        <field name="current_qty"/>
+                        <field name="current_operation_id"/>
+                        <field name="available_operation_ids" column_invisible="1"/>
+                        <field name="new_operation_id" domain="[('id', 'in', available_operation_ids)]"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_apply" string="Apply" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_change_bom_consumed_operation" model="ir.actions.act_window">
+        <field name="name">Change BOM Consumed Operation</field>
+        <field name="res_model">change.bom.consumed.operation</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="mrp.model_mrp_bom"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>

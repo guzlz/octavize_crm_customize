@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_change_bom_item,change.bom.item,model_change_bom_item,base.group_user,1,1,1,1
+access_change_bom_item_line,change.bom.item.line,model_change_bom_item_line,base.group_user,1,1,1,1
+access_change_bom_operation,change.bom.operation,model_change_bom_operation,base.group_user,1,1,1,1
+access_change_bom_operation_line,change.bom.operation.line,model_change_bom_operation_line,base.group_user,1,1,1,1
+access_change_bom_consumed_operation,change.bom.consumed.operation,model_change_bom_consumed_operation,base.group_user,1,1,1,1
+access_change_bom_consumed_operation_line,change.bom.consumed.operation.line,model_change_bom_consumed_operation_line,base.group_user,1,1,1,1
+access_change_bom_batch,change.bom.batch,model_change_bom_batch,base.group_user,1,1,1,1
+access_change_bom_batch_component_line,change.bom.batch.component.line,model_change_bom_batch_component_line,base.group_user,1,1,1,1
+access_change_bom_batch_operation_line,change.bom.batch.operation.line,model_change_bom_batch_operation_line,base.group_user,1,1,1,1
+access_change_bom_batch_consumed_operation_line,change.bom.batch.consumed.operation.line,model_change_bom_batch_consumed_operation_line,base.group_user,1,1,1,1

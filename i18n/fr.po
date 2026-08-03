@@ -1,0 +1,144 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * octavize_crm_customize
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-20 00:00+0000\n"
+"PO-Revision-Date: 2026-02-20 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: octavize_crm_customize
+#: model:ir.model,name:octavize_crm_customize.model_change_bom_item
+msgid "Change BOM Item"
+msgstr "Modifier un article de nomenclature"
+
+#. module: octavize_crm_customize
+#: model:ir.model,name:octavize_crm_customize.model_change_bom_item_line
+msgid "Change BOM Item Line"
+msgstr "Ligne de modification d'article de nomenclature"
+
+#. module: octavize_crm_customize
+#: model:ir.actions.act_window,name:octavize_crm_customize.action_change_bom_item
+msgid "Change BOM Item"
+msgstr "Modifier un article de nomenclature"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_item__bom_ids
+msgid "Bills of Materials"
+msgstr "Nomenclatures"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_item__product_tmpl_id
+msgid "Product"
+msgstr "Article"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_item__source_product_id
+msgid "Component to Change"
+msgstr "Composant à modifier"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_item__line_ids
+msgid "Changes"
+msgstr "Modifications"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_item_line__bom_id
+msgid "Bill of Materials"
+msgstr "Nomenclature"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_item_line__bom_line_id
+msgid "BOM Line"
+msgstr "Ligne de nomenclature"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_item_line__current_product_id
+msgid "Current Component"
+msgstr "Composant actuel"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_item_line__current_qty
+msgid "Current Qty"
+msgstr "Qté actuelle"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_item_line__new_product_id
+msgid "New Component"
+msgstr "Nouveau composant"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_item_line__new_qty
+msgid "New Qty"
+msgstr "Nouvelle qté"
+
+#. module: octavize_crm_customize
+#: code:addons/octavize_crm_customize/wizard/change_bom_item.py:0
+#, python-format
+msgid "Please select at least one Bill of Materials."
+msgstr "Veuillez sélectionner au moins une nomenclature."
+
+#. module: octavize_crm_customize
+#: code:addons/octavize_crm_customize/wizard/change_bom_item.py:0
+#, python-format
+msgid "All selected BOMs must belong to the same product template."
+msgstr "Toutes les nomenclatures sélectionnées doivent appartenir au même modèle d'article."
+
+#. module: octavize_crm_customize
+#: model_terms:ir.ui.view,arch_db:octavize_crm_customize.change_bom_item_view_form
+msgid "Apply"
+msgstr "Appliquer"
+
+#. module: octavize_crm_customize
+#: model_terms:ir.ui.view,arch_db:octavize_crm_customize.change_bom_item_view_form
+msgid "Cancel"
+msgstr "Annuler"
+
+#. module: octavize_crm_customize
+#: model:ir.model,name:octavize_crm_customize.model_change_bom_operation
+msgid "Change BOM Operation"
+msgstr "Modifier une opération de nomenclature"
+
+#. module: octavize_crm_customize
+#: model:ir.model,name:octavize_crm_customize.model_change_bom_operation_line
+msgid "Change BOM Operation Line"
+msgstr "Ligne de modification d'opération de nomenclature"
+
+#. module: octavize_crm_customize
+#: model:ir.actions.act_window,name:octavize_crm_customize.action_change_bom_operation
+msgid "Change BOM Operation"
+msgstr "Modifier une opération de nomenclature"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_operation__source_operation_id
+msgid "Operation to Change"
+msgstr "Opération à modifier"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_operation_line__operation_id
+msgid "Operation"
+msgstr "Opération"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_operation_line__name
+msgid "Name"
+msgstr "Nom"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_operation_line__workcenter_id
+msgid "Work Center"
+msgstr "Poste de charge"
+
+#. module: octavize_crm_customize
+#: model:ir.model.fields,field_description:octavize_crm_customize.field_change_bom_operation_line__time_cycle
+msgid "Duration"
+msgstr "Durée"

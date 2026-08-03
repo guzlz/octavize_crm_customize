@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="change_bom_operation_view_form" model="ir.ui.view">
+        <field name="name">change.bom.operation.form</field>
+        <field name="model">change.bom.operation</field>
+        <field name="arch" type="xml">
+            <form string="Change BOM Operation">
+                <group>
+                    <field name="bom_ids" invisible="1"/>
+                    <field name="product_tmpl_id" readonly="1"/>
+                    <field name="operation_ids" invisible="1"/>
+                    <field name="source_operation_id"
+                           domain="[('id', 'in', operation_ids)]"/>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom">
+                        <field name="bom_id" readonly="1"/>
+                        <field name="operation_id" column_invisible="1"/>
+                        <field name="name"/>
+                        <field name="workcenter_id"/>
+                        <field name="time_cycle"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_apply" string="Apply" type="object" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_change_bom_operation" model="ir.actions.act_window">
+        <field name="name">Change BOM Operation</field>
+        <field name="res_model">change.bom.operation</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="mrp.model_mrp_bom"/>
+        <field name="binding_view_types">list</field>
+    </record>
+</odoo>
