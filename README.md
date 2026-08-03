@@ -6,6 +6,22 @@ d'Odoo : devis confirmé → facture brouillon auto-créée → validation
 manuelle de la facture → déclenchement de la fabrication ET de la
 livraison seulement à la comptabilisation.
 
+## Pourquoi ce module
+
+Dans le flux Odoo standard, la fabrication démarre dès la confirmation
+du devis — un risque financier pour un atelier qui fabrique des
+accessoires sur mesure (bateau) sans garantie de paiement préalable.
+Ce module inverse la logique : rien n'est engagé en fabrication ni en
+livraison tant que la facture n'a pas été validée et comptabilisée,
+ce qui sécurise la trésorerie en évitant de produire pour un client qui
+n'a pas encore réglé. Le module calcule aussi automatiquement les
+délais de fabrication (5 semaines) à partir de la date de livraison
+souhaitée, pour un planning de production réaliste sans calcul manuel.
+
+Cas d'usage : tout atelier ou fabricant sur commande qui veut
+sécuriser son cycle vente → paiement → production plutôt que produire
+avant encaissement.
+
 ## Aperçu
 
 _Captures d'écran à venir._
